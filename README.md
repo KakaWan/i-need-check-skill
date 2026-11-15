@@ -1,46 +1,77 @@
+<div align="center">
+
 # i-need-check-skill
 
-A Claude Code skill for turning any new requirement into a reviewable design before code is written. It works for any project type and tech stack.
+**Think first. Design it. Then write code.**
 
-It walks through a short workflow: restate the request, look for similar products or tools, work out how the real-world or business behavior actually works, build an interactive HTML prototype, stop for review, then break the approved design into modules, files, classes and methods.
+A general-purpose Claude Code skill that turns any new requirement into a reviewable design before implementation.
 
-[中文说明](README.zh-CN.md)
+[![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-6B4FBB?style=flat-square)](#)
+[![Any project type](https://img.shields.io/badge/project%20type-any-2E7D6E?style=flat-square)](#)
+[![No runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-none-2E7D6E?style=flat-square)](#)
+[![Interactive HTML demo](https://img.shields.io/badge/demo-interactive%20HTML-D97706?style=flat-square)](#)
 
-## What it does
+[中文说明](README.zh-CN.md) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Output](#output)
 
-1. **Restate and size the request** — goal, scope, non-goals, constraints, success criteria.
-2. **Ask only the questions that change the design** — including a required question whenever there is more than one reasonable implementation path.
-3. **Research similar work** — products, tools, simulators, developer logs, papers. If nothing useful exists, it says so and moves on.
-4. **Model the real-world or business behavior** — step-by-step actions, constraints, state changes, interactions, costs, failure modes, units and limits.
-5. **Build the design page** — a reviewable HTML page with a working interactive demo, mechanism specs, a configuration table, acceptance criteria, open questions and defects.
-6. **Stop for review** — the design is not approved until the user explicitly says so. Objections go back into the design and demo.
-7. **Break it down** — implementation order, modules, exact files, classes, methods, parameters, failure cases and tests. For non-software work, modules map to real objects such as process steps, deliverables or document sections.
-8. **Implement in order** — only after the design and breakdown are approved.
+</div>
 
-## Install
+---
 
-Copy the whole folder into your Claude Code skills directory:
+## Why
+
+Most rework starts before the first line of code: the direction is wrong, a real-world constraint was missed, or module boundaries are patched in later.
+
+This skill makes "thinking first" a reviewable artifact. You get a design page with a working interactive demo, a list of questions and defects, and only after approval, an implementation breakdown.
+
+| Problem | What this skill does |
+|---|---|
+| Wrong direction | Restates goal, scope, non-goals and success criteria before designing |
+| Missed constraints | Models the real-world or business steps, costs, failure modes and limits |
+| Late module boundaries | Breaks the approved design into modules, objects, dependencies, tests and order |
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["Restate & size"] --> B["Clarify forks"]
+  B --> C["Research"]
+  C --> D["Model reality / business"]
+  D --> E["Design page + demo"]
+  E --> F["Questions & defects"]
+  F --> G{"User approves?"}
+  G -- "No" --> E
+  G -- "Yes" --> H["Implementation breakdown"]
+  H --> I["Implement in order"]
+```
+
+## Quick start
+
+**1. Install**
+
+Copy the folder into your Claude Code skills directory:
 
 ```text
 macOS / Linux:  ~/.claude/skills/i-need-check-skill
 Windows:        %USERPROFILE%\.claude\skills\i-need-check-skill
 ```
 
-No build step and no runtime dependencies. Copying the folder is the install.
+No build step. No runtime dependencies.
 
-## Usage
-
-Invoke it directly:
+**2. Invoke**
 
 ```text
 /i-need-check-skill design a booking flow with cancellation, timeout and retry rules
 ```
 
-Or just describe a new feature. It works for software and non-software work, solo and team projects. The skill is written to trigger on new requirements, feature ideas, systems, interactions, tools, workflows and simulation/physics work. It does not trigger on small bug fixes or routine edits.
+Or simply describe a new requirement. The skill triggers on new features, systems, interactions, tools, workflows and simulation/physics work. It does not trigger on small bug fixes or routine edits.
+
+**3. Review**
+
+Open the generated design page, try the demo, read the questions and defects list, and approve or reject the design. Implementation starts only after explicit approval.
 
 ## Output
 
-Design files are written to the workspace root (or a directory you specify), not to a global folder:
+Everything is written to `.ineedcheck/` in your workspace root (or a directory you choose):
 
 ```text
 <workspace>/.ineedcheck/
@@ -50,37 +81,41 @@ Design files are written to the workspace root (or a directory you specify), not
   <Feature>_Issues_<YYYY-MM-DD>.md   # optional
 ```
 
-The HTML page is the review artifact. The Markdown file is the implementation breakdown. Both are generated only after the workflow reaches that stage.
+| Artifact | What it is |
+|---|---|
+| `*_Design_*.html` | Review artifact: rules, interactive demo, specs, config, acceptance, issues |
+| `*_Implementation_*.md` | Implementation breakdown: order, modules, objects, dependencies, tests |
+| `*_Issues_*.md` | Optional tracker for questions, defects and red-line items |
 
 ## The design page
 
-The default page style is a fixed "Design Dossier" visual tone: paper background, serif headings, calm numbered sections, red-line callouts. The skill generates the page from `references/design-page-style.md` and `references/design-html-spec.md`. If the user specifies a brand, an existing design system or a different visual style, that takes priority.
+A self-contained page with a working interactive demo and a written demo guide. The default visual tone is **Design Dossier**: paper background, serif headings, calm numbered sections, and red-line callouts.
 
-The page is expected to contain:
+| # | Section |
+|---|---|
+| 1 | Requirements and goals |
+| 2 | Problem and current state |
+| 3 | Design principles |
+| 4 | Interactive demo + guide |
+| 5 | Mechanism specs |
+| 6 | Basis and simplifications |
+| 7 | Configuration table |
+| 8 | Acceptance criteria |
+| 9 | Questions, defects and red lines |
+| 10 | References and trade-offs |
+| 11 | Decisions and open questions |
+| 12 | Modules and tests |
+| 13 | Revision log |
 
-1. Requirements and goals
-2. Problem and current state
-3. Design principles
-4. Interactive demo (2D, state machine or parameter sandbox) + a written guide
-5. Mechanism specs (states, formulas, timing, edge cases)
-6. Basis and simplifications (real-world rules or internal fiction rules)
-7. Configuration table
-8. Acceptance criteria
-9. Questions, defects and red-line items
-10. References and trade-offs
-11. Decisions and open questions
-12. Modules and tests
-13. Revision log
+The demo is not an animation. It is an executable specification: every control changes state, failure paths are reachable, and the written guide matches what actually happens.
 
-The demo guide is required: purpose, steps, what to watch, what each control does, success path, failure path, mapped specs/acceptance, and known limitations. A demo without that text is not finished.
-
-## Rules the skill treats as non-negotiable
+## Non-negotiable rules
 
 - The demo must explain itself and match its own behavior.
 - Failures, unverified assumptions and unfinished parts must be reported, not hidden.
-- The actual requirement cannot be simplified, replaced or downgraded without explicit user approval.
+- The requirement cannot be simplified, replaced or downgraded without explicit approval.
 - References, data, test results and approvals must not be fabricated.
-- Questions and defects found during the work must be listed, even when the user did not mention them.
+- Questions and defects found during the work must be listed, even if the user did not mention them.
 - Illegal, infringing or self-harming requirements are flagged in red and block implementation until resolved.
 
 ## Repository layout
@@ -103,19 +138,17 @@ i-need-check-skill/
 
 `SKILL.md` is the workflow. `references/` holds the detailed checklists. `assets/` holds the `.ineedcheck` index template.
 
-## Requirements
-
-- Claude Code with skill support.
-- A browser to review the HTML design page.
-- No runtime dependencies.
-
 ## Scope
 
-Use it for new features, systems, tools, workflows, processes and reality-based simulations — in any project type.
-
-Do not use it for bug fixes, crash investigation, copy changes, constant tweaks or tasks that already have a fixed implementation recipe. The skill has a small-change path for minor work, but it does not force a full design page onto a one-line change.
+| ✅ Use it for | ❌ Don't use it for |
+|---|---|
+| New features, systems, tools and workflows | Bug fixes and crash investigation |
+| Interactions, mechanics and simulations | Copy changes or constant tweaks |
+| Reality-based or business-process modeling | Tasks with a fixed, already-known recipe |
+| Projects with no clear design yet | One-line changes |
 
 ## Notes
 
-- `.ineedcheck/` is workspace-local. Decide with the project owner or your team whether to commit it.
+- `.ineedcheck/` is workspace-local. Commit it or ignore it according to your project rules.
 - The interactive demo is a rule prototype, not final UI or visual design.
+- The skill does not assume a project type, tech stack or team structure.
