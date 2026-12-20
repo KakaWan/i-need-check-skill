@@ -4,12 +4,13 @@
 
 **先想清楚，再设计，最后写代码。**
 
-一个通用的 Claude Code 技能：在实现之前，把任何新需求变成可审核的设计。
+一个通用的 AI 技能（Skill）：在实现之前，把任何新需求变成可审核的设计。
 
-[![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-6B4FBB?style=flat-square)](#)
+[![AI Agent Skill](https://img.shields.io/badge/AI%20Agent-Skill-6B4FBB?style=flat-square)](#)
 [![Any project type](https://img.shields.io/badge/project%20type-any-2E7D6E?style=flat-square)](#)
 [![No runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-none-2E7D6E?style=flat-square)](#)
 [![Interactive HTML demo](https://img.shields.io/badge/demo-interactive%20HTML-D97706?style=flat-square)](#)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-2E7D6E?style=flat-square)](LICENSE)
 
 [English](README.md) · [工作方式](#工作方式) · [快速开始](#快速开始) · [输出](#输出)
 
@@ -48,14 +49,15 @@ flowchart LR
 
 **1. 安装**
 
-把整个文件夹放进 Claude Code 的技能目录：
+适用于任何支持 Skill（`SKILL.md`）的 AI 工具或智能体。把整个文件夹放进你所使用的 AI 工具的全局或项目技能目录（例如通用的 `.agents/skills`）：
 
 ```text
-macOS / Linux:  ~/.claude/skills/i-need-check-skill
-Windows:        %USERPROFILE%\.claude\skills\i-need-check-skill
+macOS / Linux（全局）:  ~/.agents/skills/i-need-check-skill
+Windows（全局）:        %USERPROFILE%\.agents\skills\i-need-check-skill
+项目级:                 <工作区>/.agents/skills/i-need-check-skill
 ```
 
-不需要构建，也没有运行时依赖。
+（也可放入所用 AI 工具指定的 `skills/` 目录。）不需要构建，也没有运行时依赖。
 
 **2. 调用**
 
@@ -122,6 +124,7 @@ Windows:        %USERPROFILE%\.claude\skills\i-need-check-skill
 
 ```text
 i-need-check-skill/
+  LICENSE
   SKILL.md
   README.md
   README.zh-CN.md
@@ -152,3 +155,7 @@ i-need-check-skill/
 - `.ineedcheck/` 是工作区本地目录，按项目规则决定是否提交。
 - 可交互演示只验证规则，不代表最终 UI/视觉实现。
 - 技能不预设项目类型、技术栈或团队结构。
+
+## License
+
+[MITNC-1.0](LICENSE)

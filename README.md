@@ -4,12 +4,13 @@
 
 **Think first. Design it. Then write code.**
 
-A general-purpose Claude Code skill that turns any new requirement into a reviewable design before implementation.
+A general-purpose AI skill that turns any new requirement into a reviewable design before implementation.
 
-[![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-6B4FBB?style=flat-square)](#)
+[![AI Agent Skill](https://img.shields.io/badge/AI%20Agent-Skill-6B4FBB?style=flat-square)](#)
 [![Any project type](https://img.shields.io/badge/project%20type-any-2E7D6E?style=flat-square)](#)
 [![No runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-none-2E7D6E?style=flat-square)](#)
 [![Interactive HTML demo](https://img.shields.io/badge/demo-interactive%20HTML-D97706?style=flat-square)](#)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-2E7D6E?style=flat-square)](LICENSE)
 
 [中文说明](README.zh-CN.md) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Output](#output)
 
@@ -48,14 +49,15 @@ flowchart LR
 
 **1. Install**
 
-Copy the folder into your Claude Code skills directory:
+Works with any AI coding assistant or agent that supports skills (`SKILL.md`). Copy the folder into your AI tool's global or project skills directory (for example, `.agents/skills`):
 
 ```text
-macOS / Linux:  ~/.claude/skills/i-need-check-skill
-Windows:        %USERPROFILE%\.claude\skills\i-need-check-skill
+macOS / Linux (global):  ~/.agents/skills/i-need-check-skill
+Windows (global):        %USERPROFILE%\.agents\skills\i-need-check-skill
+Project-local:           <workspace>/.agents/skills/i-need-check-skill
 ```
 
-No build step. No runtime dependencies.
+(Or place it in your specific AI tool's `skills/` directory.) No build step. No runtime dependencies.
 
 **2. Invoke**
 
@@ -122,6 +124,7 @@ The demo is not an animation. It is an executable specification: every control c
 
 ```text
 i-need-check-skill/
+  LICENSE
   SKILL.md
   README.md
   README.zh-CN.md
@@ -152,3 +155,7 @@ i-need-check-skill/
 - `.ineedcheck/` is workspace-local. Commit it or ignore it according to your project rules.
 - The interactive demo is a rule prototype, not final UI or visual design.
 - The skill does not assume a project type, tech stack or team structure.
+
+## License
+
+[MITNC-1.0](LICENSE)
